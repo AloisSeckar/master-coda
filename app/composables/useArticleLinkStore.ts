@@ -6,10 +6,6 @@ export const useArticleLinkStore = defineStore('article-links', () => {
   const articles = useState<Article[]>('articles', () => [])
   const loading = useState<boolean>('articles-loading', () => false)
 
-  const articlesNuxt = useState<ArticleLink[]>('articles-nuxt', () => [])
-  const articlesJava = useState<ArticleLink[]>('articles-java', () => [])
-  const articlesCoda = useState<ArticleLink[]>('articles-coda', () => [])
-
   // Actions
   async function fetchArticles() {
     if (articles.value.length > 0) {
@@ -17,8 +13,6 @@ export const useArticleLinkStore = defineStore('article-links', () => {
     }
 
     loading.value = true
-
-    // internal
 
     try {
       const data = await queryCollection('articles')
@@ -30,20 +24,6 @@ export const useArticleLinkStore = defineStore('article-links', () => {
     catch (e) {
       console.error('Failed to fetch internal articles:', e)
       throw e
-    }
-
-    // external
-
-    try {
-      const data = await $fetch<Record<string, ArticleLink[]>>('/api/external-articles')
-      if (data) {
-        articlesNuxt.value = data.nuxt || []
-        articlesJava.value = data.java || []
-        articlesCoda.value = data.coda || []
-      }
-    }
-    catch (e) {
-      console.error('Failed to fetch external articles:', e)
     }
 
     loading.value = false
@@ -89,17 +69,12 @@ export const useArticleLinkStore = defineStore('article-links', () => {
       link: '/article/' + a.file,
       title: a.title,
       dscr: a.dscr,
-      external: false,
     }))
   }
 
   return {
     // State
     articles,
-    articlesNuxt,
-    articlesJava,
-    articlesCoda,
-
     // Actions
     fetchArticles,
 

@@ -8,7 +8,7 @@ This file describes the project tech stack, structure and the coding conventions
 
 ## Overview
 
-Master Coda is a Czech programming blog. Its home page combines recent local articles with links from external Nuxt, Java and Coda feeds.
+Master Coda is a Czech programming blog. Its home page combines recent local articles with links to external IT article digests.
 
 ## Tech Stack
 
@@ -28,7 +28,6 @@ Master Coda is a Czech programming blog. Its home page combines recent local art
 
 - `content.config.ts` defines the `articles` page collection from `article/*`. The store queries it by descending `date` and excludes hidden articles from recent, category, tag and series lists.
 - The article page uses `useAsyncData` to query the collection by route path. It passes the result to `ContentRenderer` and displays notices for `wip` and `unchecked` posts.
-- `GET /api/external-articles` fetches feeds from `alois-seckar.cz` in parallel. The server caches each feed in memory for one hour. If a refresh fails, it returns the previous items or an empty list for that feed.
 - `useFunStore` manages the current image index separately, using local data from `data/fun.ts`.
 
 `nuxt.config.ts` marks article, category and tag route families as static. It uses the first eight characters of `COMMIT_REF` or `local` in the build asset path.
@@ -39,7 +38,6 @@ Master Coda is a Czech programming blog. Its home page combines recent local art
 - `app/composables/` holds stores and page metadata helpers. `app/assets/css/` holds the site stylesheet.
 - `content/article/` contains Markdown posts. `public/img/` holds article and gallery images.
 - `data/` contains gallery data. `shared/utils/` contains shared types.
-- `server/api/` contains Nitro request handlers.
 
 ## Entry Points
 
@@ -50,7 +48,6 @@ Master Coda is a Czech programming blog. Its home page combines recent local art
 | Article | `app/pages/article/[article].vue` |
 | Category and tag lists | `app/pages/category/[cat].vue`, `app/pages/tag/[tag].vue` |
 | Gallery | `app/pages/fun/index.vue` |
-| External feeds | `server/api/external-articles.get.ts` |
 
 ## Conventions
 

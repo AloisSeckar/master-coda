@@ -15,24 +15,17 @@
       dscr="Moje články vydané na tomto blogu:"
       :articles="recentArticles"
     />
-    <NavigationArticleListExternal
-      title="Co nového v&nbsp;Nuxt/Vue.js světě?"
-      dscr="Novinky o frameworku Nuxt a&nbsp;Vue.js (anglicky):"
-      :external-articles="store.articlesNuxt"
-      more-articles="https://alois-seckar.cz/digest-nuxt"
-    />
-    <NavigationArticleListExternal
-      title="Co nového v&nbsp;Java světě?"
-      dscr="Novinky o programovacím jazyce Java (anglicky):"
-      :external-articles="store.articlesJava"
-      more-articles="https://alois-seckar.cz/digest-java"
-    />
-    <NavigationArticleListExternal
-      title="Co nového v&nbsp;IT světě?"
-      dscr="Výběr zajímavých a&nbsp;přínosných článků na libovolné téma (anglicky):"
-      :external-articles="store.articlesCoda"
-      more-articles="https://alois-seckar.cz/digest-it"
-    />
+    <h2>Novinky ze světa IT</h2>
+    <p>
+      Nejnovější články o&nbsp;Nuxtu, Javě, AI a&nbsp;zajímavých IT tématech najdete v&nbsp;těchto mých přehledech (anglicky):
+    </p>
+    <ul class="list-disc articleList marker:text-coda-purple!">
+      <li v-for="digest in digests" :key="digest.url">
+        <NuxtLink :to="digest.url" noprefetch>
+          {{ digest.title }}
+        </NuxtLink>
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -42,4 +35,11 @@ usePageMeta(CODA_PAGE_META)
 const store = useArticleLinkStore()
 await store.fetchArticles()
 const recentArticles = computed(() => store.getRecent())
+
+const digests = [
+  { title: 'Nuxt News', url: 'https://alois-seckar.cz/digest-nuxt' },
+  { title: 'Java News', url: 'https://alois-seckar.cz/digest-java' },
+  { title: 'AI News', url: 'https://alois-seckar.cz/digest-ai' },
+  { title: 'IT Digest', url: 'https://alois-seckar.cz/digest-it' },
+]
 </script>
