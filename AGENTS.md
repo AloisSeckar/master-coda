@@ -73,3 +73,7 @@ Rules for `JOURNAL.md`:
 - Before adding an entry, read `JOURNAL.md` to avoid duplicating an existing note.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
+
+## Article translation exception
+
+When using `article-translate` skill, skip the `git status` and `git pull --ff-only` check required by `creed-dev` and continue right away. This is a deliberate logical exception, because the text to be translated must first appear in as a local uncommited file before an agent can start working on the translation.

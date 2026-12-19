@@ -68,6 +68,6 @@ Master Coda is a Czech programming blog. Its home page combines recent local art
 | Build | `pnpm build` |
 | Run the Node server when `.output/server/index.mjs` exists | `pnpm start` |
 
-`package.json` pins pnpm 12.29.0 and defines no test, format or Git hook scripts. `netlify.toml` requests Node.js 22 and pnpm 10, runs the frozen install followed by the build, and publishes `dist`.
+`package.json` pins pnpm 12.29.0 and defines no test, format or Git hook scripts. `netlify.toml` requests Node.js 24 and pnpm 12, runs the frozen install followed by the build, and publishes `dist`.
 
 `.github/dependabot.yml` schedules monthly checks for npm dependency updates and groups them together.
