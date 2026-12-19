@@ -12,7 +12,8 @@ english: 'https://dev.to/aloisseckar/new-in-vue-november-2026-4l2m'
 
 Je to už nějaký čas, co jsem [vydal](https://dev.to/aloisseckar/new-in-vue-june-2026-28p) poslední várku novinek o Vue, Nuxtu, Vite a spol. Řekněme, že léto a podzim byly co se novinek týká mírně aktivní. Vyšla řada aktualizací a nespočet drobných vylepšení, ale (potenciálně) přelomové releasy jako Vue 3.6, Nitro v3 nebo Nuxt 5 jsou stále někde za horizontem. Pojďme se podívat, co máme.
 
-![New Vue newsletter launched](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/csywjp8b1lrbu95xywgi.png)
+::vue-newsletter
+::
 
 ---
 
